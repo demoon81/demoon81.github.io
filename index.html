@@ -2,6 +2,24 @@
 <html lang="ko" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
+    <!--
+      CSP (콘텐츠 보안 정책)
+
+      목적: Genspark 배포 통로가 페이지 끝에 자동으로 삽입하는
+            preview_badge.js / sandbox_inspect.js 를 차단하여
+            좌측 하단 "미리보기 — 게시된 웹사이트가 아닙니다" 배지를 없앤다.
+            (해당 배지는 닫힌 섀도 DOM + z-index 최대값으로 그려져 CSS로는 숨길 수 없다)
+
+      주의: 아래 허용 목록을 함부로 줄이면 사이트 디자인이 깨진다.
+        - 'unsafe-eval'        : Tailwind CDN(cdn.tailwindcss.com)이 런타임에 eval 사용
+        - 'unsafe-inline'      : <style> 블록과 style="" 인라인 속성, tailwind.config 인라인 스크립트
+        - cdn.tailwindcss.com  : 레이아웃 전체를 담당하는 Tailwind
+        - cdnjs.cloudflare.com : Font Awesome 아이콘 + 웹폰트
+        - static.cloudflareinsights.com : Cloudflare 프록시가 주입하는 웹 분석(차단하면 콘솔 에러만 남음)
+        - fonts.googleapis.com / fonts.gstatic.com : Noto Sans KR
+        - formspree.io         : #contact 문의 폼 전송 대상
+    -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://cdn.tailwindcss.com https://cdnjs.cloudflare.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com https://cdnjs.cloudflare.com; font-src 'self' data: https://fonts.gstatic.com https://cdnjs.cloudflare.com; img-src 'self' data:; connect-src 'self' https://formspree.io; form-action https://formspree.io; base-uri 'self'; object-src 'none'">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>THE BOX - 프리미엄 단독주택 무인택배함</title>
     <meta name="description" content="단독주택의 품격을 높이는 프리미엄 디자인 무인택배함">
